@@ -5,16 +5,16 @@
 <section class="page-hero">
   <div class="page-hero-grid"></div>
   <div class="container page-hero-content">
-    <span class="section-badge" style="margin-bottom:16px"><i class="fas fa-calendar-check"></i> Rendez-vous</span>
-    <h1>Prendre rendez-vous</h1>
-    <p>Remplissez le formulaire ci-dessous. Nous vous confirmerons votre rendez-vous rapidement.</p>
+    <span class="section-badge" style="margin-bottom:16px" data-editable="appt_hero_badge"><i class="fas fa-calendar-check"></i> {{ setting('appt_hero_badge', 'Rendez-vous') }}</span>
+    <h1 data-editable="appt_hero_title">{{ setting('appt_hero_title', 'Prendre rendez-vous') }}</h1>
+    <p data-editable="appt_hero_desc">{{ setting('appt_hero_desc', 'Remplissez le formulaire ci-dessous. Nous vous confirmerons votre rendez-vous rapidement.') }}</p>
   </div>
 </section>
 <section class="section section-gray">
   <div class="container" style="max-width:760px">
     <div class="form-card">
-      <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:6px">Demande de rendez-vous</h2>
-      <p style="color:var(--text-muted);margin-bottom:28px">Tous les champs marqués * sont obligatoires.</p>
+      <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:6px" data-editable="appt_form_title">{{ setting('appt_form_title', 'Demande de rendez-vous') }}</h2>
+      <p style="color:var(--text-muted);margin-bottom:28px" data-editable="appt_form_subtitle">{{ setting('appt_form_subtitle', 'Tous les champs marqués * sont obligatoires.') }}</p>
       <form method="POST" action="{{ route('appointment.store') }}">
         @csrf
         <div class="form-row">

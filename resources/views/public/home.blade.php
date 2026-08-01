@@ -9,14 +9,24 @@
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
   <div class="hero-glow"></div>
+  <div class="hero-shape hero-shape-1"></div>
+  <div class="hero-shape hero-shape-2"></div>
+  <div class="hero-gauge-bg"></div>
   <div class="hero-container">
-    <div class="hero-content">
-      <div class="hero-badge"><i class="fas fa-certificate"></i> Centre Agréé · Maroc</div>
-      <h1 class="hero-title">
-        Votre partenaire <span>de confiance</span><br>pour les chronotachygraphes
+    <div class="hero-content scroll-reveal-left">
+      <div class="hero-badge" data-editable="hero_badge"><i class="fas fa-certificate"></i> {{ setting('hero_badge', 'Centre Agréé · Maroc') }}</div>
+      <h1 class="hero-title" data-editable="hero_title">
+        @php
+          $title = setting('hero_title', 'Votre partenaire de confiance pour les chronotachygraphes');
+          $highlight = setting('hero_title_highlight', 'de confiance');
+          if ($highlight && str_contains($title, $highlight)) {
+            $title = str_replace($highlight, '<span>' . $highlight . '</span>', $title);
+          }
+        @endphp
+        {!! $title !!}
       </h1>
-      <p class="hero-desc">
-        Installation, vérification périodique, étalonnage et contrôle des chronotachygraphes et limiteurs de vitesse. Des prestations conformes aux exigences réglementaires nationales.
+      <p class="hero-desc" data-editable="hero_description">
+        {{ setting('hero_description', 'Installation, vérification périodique, étalonnage et contrôle des chronotachygraphes et limiteurs de vitesse. Des prestations conformes aux exigences réglementaires nationales.') }}
       </p>
       <div class="hero-actions">
         <a href="{{ route('appointment') }}" class="btn-primary">
@@ -26,25 +36,12 @@
           <i class="fas fa-arrow-right"></i> Nos services
         </a>
       </div>
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <span class="hero-stat-num" data-counter data-target="500" data-suffix="+">500+</span>
-          <span class="hero-stat-label">Véhicules contrôlés</span>
-        </div>
-        <div class="hero-stat">
-          <span class="hero-stat-num" data-counter data-target="10" data-suffix="+">10+</span>
-          <span class="hero-stat-label">Années d'expérience</span>
-        </div>
-        <div class="hero-stat">
-          <span class="hero-stat-num" data-counter data-target="100" data-suffix="%">100%</span>
-          <span class="hero-stat-label">Conformité garantie</span>
-        </div>
-      </div>
+
     </div>
-    <div class="hero-visual">
+    <div class="hero-visual scroll-reveal-right">
       <div class="hero-card-grid">
         <div class="hero-card">
-          <div class="hero-card-icon" style="background:rgba(30,95,168,0.2)"><i class="fas fa-tools" style="color:#3a8cff"></i></div>
+          <div class="hero-card-icon" style="background:rgba(254,204,0,0.2)"><i class="fas fa-tools" style="color:#fecc00"></i></div>
           <h3>Installation</h3>
           <p>Chronotachygraphes numériques et intelligents</p>
         </div>
@@ -71,10 +68,10 @@
 {{-- ── SERVICES ─────────────────────────────────────────── --}}
 <section class="section">
   <div class="container">
-    <div class="section-header">
-      <span class="section-badge"><i class="fas fa-cogs"></i> Nos prestations</span>
-      <h2 class="section-title">Des services complets et certifiés</h2>
-      <p class="section-desc">Nous accompagnons les professionnels du transport avec des interventions techniques précises et conformes à la réglementation.</p>
+    <div class="section-header scroll-reveal">
+      <span class="section-badge" data-editable="services_badge"><i class="fas fa-cogs"></i> {{ setting('services_badge', 'Nos prestations') }}</span>
+      <h2 class="section-title" data-editable="services_title">{{ setting('services_title', 'Des services complets et certifiés') }}</h2>
+      <p class="section-desc" data-editable="services_desc">{{ setting('services_desc', 'Nous accompagnons les professionnels du transport avec des interventions techniques précises et conformes à la réglementation.') }}</p>
     </div>
     <div class="services-grid">
       @if($services->isNotEmpty())
@@ -111,48 +108,53 @@
 <section class="section section-dark">
   <div class="container">
     <div class="why-grid">
-      <div>
-        <span class="section-badge"><i class="fas fa-star"></i> Pourquoi nous choisir</span>
-        <h2 class="section-title" style="color:white">Chronotachygraphe Detroit, la référence au Maroc</h2>
-        <p class="section-desc" style="margin-bottom:36px">Notre équipe qualifiée, nos équipements modernes et notre engagement qualité garantissent des interventions fiables.</p>
+      <div class="scroll-reveal-left">
+        <span class="section-badge" data-editable="why_badge"><i class="fas fa-star"></i> {{ setting('why_badge', 'Pourquoi nous choisir') }}</span>
+        <h2 class="section-title" data-editable="why_title">{{ setting('why_title', 'Chronotachygraphe Detroit, la référence au Maroc') }}</h2>
+        <p class="section-desc" style="margin-bottom:36px" data-editable="why_desc">{{ setting('why_desc', 'Notre équipe qualifiée, nos équipements modernes et notre engagement qualité garantissent des interventions fiables.') }}</p>
         <div class="why-list">
           @foreach([
-            ['icon'=>'fa-user-graduate','title'=>'Personnel hautement qualifié','desc'=>'Techniciens formés et certifiés sur les dernières technologies.'],
-            ['icon'=>'fa-microscope','title'=>'Équipements de contrôle modernes','desc'=>'Matériels de métrologie légale régulièrement étalonnés.'],
-            ['icon'=>'fa-file-contract','title'=>'Conformité réglementaire','desc'=>'Respect strict des prescriptions des autorités compétentes.'],
-            ['icon'=>'fa-bolt','title'=>'Service rapide et professionnel','desc'=>'Interventions planifiées pour minimiser l\'immobilisation de votre flotte.'],
+            ['icon'=>'fa-user-graduate','title_key'=>'why_item1_title','title_def'=>'Personnel hautement qualifié','desc_key'=>'why_item1_desc','desc_def'=>'Techniciens formés et certifiés sur les dernières technologies.'],
+            ['icon'=>'fa-microscope','title_key'=>'why_item2_title','title_def'=>'Équipements de contrôle modernes','desc_key'=>'why_item2_desc','desc_def'=>'Matériels de métrologie légale régulièrement étalonnés.'],
+            ['icon'=>'fa-file-contract','title_key'=>'why_item3_title','title_def'=>'Conformité réglementaire','desc_key'=>'why_item3_desc','desc_def'=>'Respect strict des prescriptions des autorités compétentes.'],
+            ['icon'=>'fa-bolt','title_key'=>'why_item4_title','title_def'=>'Service rapide et professionnel','desc_key'=>'why_item4_desc','desc_def'=>'Interventions planifiées pour minimiser l\'immobilisation de votre flotte.'],
           ] as $item)
             <div class="why-item">
               <div class="why-item-icon"><i class="fas {{ $item['icon'] }}"></i></div>
               <div>
-                <h4>{{ $item['title'] }}</h4>
-                <p>{{ $item['desc'] }}</p>
+                <h4 data-editable="{{ $item['title_key'] }}">{{ setting($item['title_key'], $item['title_def']) }}</h4>
+                <p data-editable="{{ $item['desc_key'] }}">{{ setting($item['desc_key'], $item['desc_def']) }}</p>
               </div>
             </div>
           @endforeach
         </div>
       </div>
-      <div class="why-visual">
+      <div class="why-visual scroll-reveal-right">
         <div class="why-stat-grid">
-          @foreach([['500','Véhicules contrôlés'],['10+','Ans d\'expérience'],['100%','Conformité'],['24h','Délai moyen']] as $s)
+          @foreach([
+            ['why_stat1_num', '500', 'why_stat1_label', 'Véhicules contrôlés'],
+            ['why_stat2_num', '10+', 'why_stat2_label', 'Ans d\'expérience'],
+            ['why_stat3_num', '100%', 'why_stat3_label', 'Conformité'],
+            ['why_stat4_num', '24h', 'why_stat4_label', 'Délai moyen'],
+          ] as $s)
             <div class="why-stat">
-              <span class="why-stat-num">{{ $s[0] }}</span>
-              <span class="why-stat-label">{{ $s[1] }}</span>
+              <span class="why-stat-num" data-editable="{{ $s[0] }}">{{ setting($s[0], $s[1]) }}</span>
+              <span class="why-stat-label" data-editable="{{ $s[2] }}">{{ setting($s[2], $s[3]) }}</span>
             </div>
           @endforeach
         </div>
-        <div style="margin-top:32px;padding:24px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid rgba(200,208,220,0.1)">
+        <div style="margin-top:32px;padding:24px;background:#ffffff;border-radius:12px;border:1px solid #e2e8f0;box-shadow:var(--shadow)">
           <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
             <div style="width:40px;height:40px;background:rgba(201,168,76,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#C9A84C">
               <i class="fas fa-award"></i>
             </div>
             <div>
-              <div style="color:white;font-weight:700;font-size:0.9rem">Démarche ISO 17020</div>
-              <div style="color:var(--chrome);font-size:0.8rem">Management qualité</div>
+              <div style="color:var(--text);font-weight:700;font-size:0.9rem" data-editable="why_iso_title">{{ setting('why_iso_title', 'Démarche ISO 17020') }}</div>
+              <div style="color:var(--text-muted);font-size:0.8rem" data-editable="why_iso_sub">{{ setting('why_iso_sub', 'Management qualité') }}</div>
             </div>
           </div>
-          <p style="color:var(--chrome);font-size:0.875rem;line-height:1.7">Notre démarche d'amélioration continue s'inspire des exigences de la norme ISO/IEC 17020 applicable aux organismes d'inspection.</p>
-          <a href="{{ route('iso17020') }}" style="color:#3a8cff;font-size:0.875rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;margin-top:12px">En savoir plus <i class="fas fa-arrow-right"></i></a>
+          <p style="color:var(--text-muted);font-size:0.875rem;line-height:1.7" data-editable="why_iso_desc">{{ setting('why_iso_desc', 'Notre démarche d\'amélioration continue s\'inspire des exigences de la norme ISO/IEC 17020 applicable aux organismes d\'inspection.') }}</p>
+          <a href="{{ route('iso17020') }}" style="color:#cca300;font-size:0.875rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;margin-top:12px">En savoir plus <i class="fas fa-arrow-right"></i></a>
         </div>
       </div>
     </div>
@@ -163,7 +165,7 @@
 @if($faqs->isNotEmpty())
 <section class="section section-gray">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header scroll-reveal">
       <span class="section-badge"><i class="fas fa-question-circle"></i> FAQ</span>
       <h2 class="section-title">Questions fréquentes</h2>
     </div>
@@ -186,12 +188,12 @@
 @endif
 
 {{-- ── CTA ──────────────────────────────────────────────── --}}
-<section class="cta-band">
+<section class="cta-band scroll-reveal">
   <div class="container">
-    <h2>Prêt à assurer la conformité de votre flotte ?</h2>
-    <p>Réservez votre intervention en quelques clics. Notre équipe vous contactera dans les plus brefs délais.</p>
-    <a href="{{ route('appointment') }}" class="btn-white">
-      <i class="fas fa-calendar-check"></i> Prendre rendez-vous maintenant
+    <h2 data-editable="cta_title">{{ setting('cta_title', 'Prêt à assurer la conformité de votre flotte ?') }}</h2>
+    <p data-editable="cta_desc">{{ setting('cta_desc', 'Réservez votre intervention en quelques clics. Notre équipe vous contactera dans les plus brefs délais.') }}</p>
+    <a href="{{ route('appointment') }}" class="btn-white" data-editable="cta_btn_text">
+      <i class="fas fa-calendar-check"></i> {{ setting('cta_btn_text', 'Prendre rendez-vous maintenant') }}
     </a>
   </div>
 </section>

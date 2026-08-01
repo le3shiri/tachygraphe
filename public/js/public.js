@@ -27,21 +27,23 @@ document.querySelectorAll('.faq-question').forEach(q => {
 });
 
 // ── Scroll reveal ─────────────────────────────────
-const revealEls = document.querySelectorAll('.service-card, .why-item, .hero-card, .kpi-card');
+const revealEls = document.querySelectorAll('.service-card, .why-item, .hero-card, .kpi-card, .scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-zoom');
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if (e.isIntersecting) {
-      e.target.style.opacity = '1';
-      e.target.style.transform = 'translateY(0)';
+      e.target.classList.add('active');
       io.unobserve(e.target);
     }
   });
-}, { threshold: 0.1 });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
 revealEls.forEach(el => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(24px)';
-  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  if (!el.classList.contains('scroll-reveal') && 
+      !el.classList.contains('scroll-reveal-left') && 
+      !el.classList.contains('scroll-reveal-right') && 
+      !el.classList.contains('scroll-reveal-zoom')) {
+    el.classList.add('scroll-reveal');
+  }
   io.observe(el);
 });
 

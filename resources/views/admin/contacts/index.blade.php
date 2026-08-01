@@ -23,7 +23,7 @@
         </thead>
         <tbody>
             @forelse($contacts as $msg)
-            <tr style="{{ !$msg->read ? 'background:rgba(30,95,168,0.06);font-weight:600' : '' }}">
+            <tr style="{{ !$msg->read ? 'background:rgba(254,204,0,0.06);font-weight:600' : '' }}">
                 <td>
                     <span class="badge badge-{{ $msg->read ? 'gray' : 'blue' }}">
                         {{ $msg->read ? 'Lu' : 'Non lu' }}

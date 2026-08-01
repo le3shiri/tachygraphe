@@ -17,11 +17,7 @@
 <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
         <div class="sidebar-logo">
-            <i class="fas fa-tachometer-alt"></i>
-            <div>
-                <span>DETROIT</span>
-                <small>Administration</small>
-            </div>
+            <img src="{{ asset('Chronotachygraphe logo.png') }}" alt="Chronotachygraphe Detroit Logo" style="height: 40px; width: auto; object-fit: contain;">
         </div>
         <button class="sidebar-close" id="sidebar-close">
             <i class="fas fa-times"></i>
@@ -62,9 +58,7 @@
             <a href="{{ route('admin.services.index') }}" class="nav-item {{ request()->routeIs('admin.services*') ? 'active' : '' }}">
                 <i class="fas fa-cogs"></i><span>Services</span>
             </a>
-            <a href="{{ route('admin.equipments.index') }}" class="nav-item {{ request()->routeIs('admin.equipments*') ? 'active' : '' }}">
-                <i class="fas fa-microscope"></i><span>Équipements</span>
-            </a>
+
         </div>
 
         <div class="nav-section">
@@ -93,6 +87,13 @@
             <a href="{{ route('home') }}" class="nav-item" target="_blank">
                 <i class="fas fa-globe"></i><span>Voir le site</span>
                 <i class="fas fa-external-link-alt nav-item-ext"></i>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <span class="nav-section-title">Configuration</span>
+            <a href="{{ route('admin.settings.index') }}" class="nav-item {{ request()->routeIs('admin.settings*') ? 'active' : '' }}">
+                <i class="fas fa-sliders-h"></i><span>Paramètres du Site</span>
             </a>
         </div>
     </nav>

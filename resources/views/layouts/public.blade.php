@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="@yield('meta_description', 'Chronotachygraphe Detroit – Centre spécialisé dans l\'installation, vérification et contrôle des chronotachygraphes et limiteurs de vitesse au Maroc.')">
+    <title>@yield('title') - {{ setting('site_name', 'Chronotachygraphe Detroit') }}</title>
+    <meta name="description" content="@yield('meta_description', setting('meta_description', 'Votre partenaire de confiance pour les chronotachygraphes au Maroc.'))">
     <meta name="keywords" content="chronotachygraphe, tachygraphe, limiteur vitesse, Maroc, Detroit, vérification, étalonnage">
     <meta property="og:title" content="@yield('title', 'Chronotachygraphe Detroit')">
     <meta property="og:description" content="@yield('meta_description', 'Centre spécialisé dans les chronotachygraphes au Maroc')">
     <meta property="og:type" content="website">
-    <title>@yield('title', 'Chronotachygraphe Detroit') | Chronotachygraphe Detroit</title>
 
     <!-- Schema.org LocalBusiness -->
     <script type="application/ld+json">
@@ -38,14 +38,8 @@
 <!-- ── Navigation ─────────────────────────────────────────────────── -->
 <nav class="navbar" id="navbar">
     <div class="nav-container">
-        <a href="{{ route('home') }}" class="nav-logo">
-            <div class="logo-icon">
-                <i class="fas fa-tachometer-alt"></i>
-            </div>
-            <div class="logo-text">
-                <span class="logo-main">DETROIT</span>
-                <span class="logo-sub">Chronotachygraphe</span>
-            </div>
+        <a href="{{ route('home') }}" class="nav-logo" data-editable="site_logo">
+            <img src="{{ asset(setting('site_logo', 'Chronotachygraphe logo.png')) }}" alt="{{ setting('site_name', 'Chronotachygraphe Detroit') }} Logo" style="height: {{ setting('logo_height', 50) }}px; width: auto; object-fit: contain;">
         </a>
 
         <ul class="nav-links" id="nav-links">
@@ -67,9 +61,9 @@
         </ul>
 
         <div class="nav-actions">
-            <a href="{{ route('appointment') }}" class="btn-rdv">
+            <a href="{{ route('appointment') }}" class="btn-rdv" data-editable="nav_rdv_text">
                 <i class="fas fa-calendar-check"></i>
-                <span>Prendre RDV</span>
+                <span>{{ setting('nav_rdv_text', 'Prendre RDV') }}</span>
             </a>
             <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
                 <span></span><span></span><span></span>
@@ -95,18 +89,14 @@
     <div class="footer-container">
         <div class="footer-grid">
             <div class="footer-brand">
-                <div class="footer-logo">
-                    <i class="fas fa-tachometer-alt"></i>
-                    <div>
-                        <span>DETROIT</span>
-                        <small>Chronotachygraphe</small>
-                    </div>
+                <div class="footer-logo" data-editable="site_logo">
+                    <img src="{{ asset(setting('site_logo', 'Chronotachygraphe logo.png')) }}" alt="{{ setting('site_name', 'Chronotachygraphe Detroit') }} Logo" style="height: 44px; width: auto; object-fit: contain;">
                 </div>
-                <p>Votre partenaire de confiance pour les chronotachygraphes au Maroc. Centre spécialisé, agréé et certifié.</p>
+                <p data-editable="footer_about">{{ setting('footer_about', 'Votre partenaire de confiance pour les chronotachygraphes au Maroc. Centre spécialisé, agréé et certifié.') }}</p>
                 <div class="footer-social">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="{{ setting('social_facebook', '#') }}" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="https://wa.me/{{ setting('contact_whatsapp', '212661148810') }}" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="{{ setting('social_linkedin', '#') }}" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
                 </div>
             </div>
             <div class="footer-links">
@@ -133,25 +123,25 @@
             </div>
             <div class="footer-contact">
                 <h4>Contact</h4>
-                <div class="footer-contact-item">
+                <div class="footer-contact-item" data-editable="contact_phone">
                     <i class="fas fa-phone"></i>
-                    <span>+212 XXX-XXXXXX</span>
+                    <span>{{ setting('contact_phone', '+212 539 934 450') }}</span>
                 </div>
-                <div class="footer-contact-item">
+                <div class="footer-contact-item" data-editable="contact_whatsapp">
                     <i class="fab fa-whatsapp"></i>
-                    <span>+212 XXX-XXXXXX</span>
+                    <span>+{{ setting('contact_whatsapp', '212661148810') }}</span>
                 </div>
-                <div class="footer-contact-item">
+                <div class="footer-contact-item" data-editable="contact_email">
                     <i class="fas fa-envelope"></i>
-                    <span>contact@chronotachygraphe-detroit.ma</span>
+                    <span>{{ setting('contact_email', 'contact@detroit.ma') }}</span>
                 </div>
-                <div class="footer-contact-item">
+                <div class="footer-contact-item" data-editable="contact_address">
                     <i class="fas fa-map-marker-alt"></i>
-                    <span>Maroc</span>
+                    <span>{{ setting('contact_address', 'Zone Industrielle, Tanger, Maroc') }}</span>
                 </div>
-                <div class="footer-contact-item">
+                <div class="footer-contact-item" data-editable="contact_hours">
                     <i class="fas fa-clock"></i>
-                    <span>Lun–Sam : 08h–18h</span>
+                    <span>{{ setting('contact_hours', 'Lun–Sam : 08h–18h') }}</span>
                 </div>
                 <a href="{{ route('appointment') }}" class="btn-rdv-footer">
                     <i class="fas fa-calendar-check"></i> Prendre rendez-vous
@@ -159,7 +149,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; {{ date('Y') }} Chronotachygraphe Detroit — Tous droits réservés</p>
+            <p data-editable="footer_copyright">&copy; {{ date('Y') }} {{ setting('footer_copyright', 'Chronotachygraphe Detroit — Tous droits réservés') }}</p>
             <div class="footer-bottom-links">
                 <a href="#">Mentions légales</a>
                 <a href="#">Politique de confidentialité</a>
@@ -170,11 +160,45 @@
 </footer>
 
 <!-- WhatsApp Float Button -->
-<a href="https://wa.me/212XXXXXXXXX" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+<a href="https://wa.me/{{ setting('contact_whatsapp', '212661148810') }}" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
     <i class="fab fa-whatsapp"></i>
 </a>
 
 <script src="{{ asset('js/public.js') }}"></script>
 @stack('scripts')
+
+@if(auth()->check())
+<script>
+  // Interactive Iframe Live Customizer Script
+  if (window.self !== window.top) {
+    // Inject visual border markers and hand pointer styles for customizable elements
+    const style = document.createElement('style');
+    style.innerHTML = `
+      [data-editable] {
+        cursor: pointer !important;
+        position: relative !important;
+      }
+      [data-editable]:hover {
+        outline: 2px dashed #fecc00 !important;
+        outline-offset: 4px !important;
+        background-color: rgba(254, 204, 0, 0.05) !important;
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Trap clicks on dynamic components and postMessage focus trigger to parent window
+    document.addEventListener('click', function(e) {
+      const editable = e.target.closest('[data-editable]');
+      if (editable) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const field = editable.getAttribute('data-editable');
+        window.parent.postMessage({ type: 'focus_field', field: field }, '*');
+      }
+    }, true);
+  }
+</script>
+@endif
 </body>
 </html>
